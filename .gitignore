@@ -1,0 +1,86 @@
+# Virtual environments (recreate with pip install -r requirements.txt)
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode and build artefacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Secrets and API keys (commit .env.example with dummy values instead)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Datasets (regenerate with scripts/prepare_squad.py)
+data/*
+!data/.gitkeep
+!data/README.md
+
+# Vector database and indexes (rebuild with scripts/ingest.py)
+chroma_db/
+*.faiss
+*.index
+
+# Trace logs and local SQLite databases
+traces.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Experiment outputs and MLflow tracking (commit final results in docs/ or reports/)
+results/
+outputs/
+experiments/runs/
+mlruns/
+mlartifacts/
+
+# Model weights and caches
+models/
+.cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+
+# Testing, linting and type-checking caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Jupyter autosave checkpoints (notebooks themselves are committed)
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*
