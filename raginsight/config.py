@@ -14,7 +14,7 @@ class PipelineConfig:
     top_k: int = 5
     # Generation
     llm_provider: str = "ollama"    # "ollama" | "anthropic" | "none"
-    llm_model: str = "llama3.1:3b"
+    llm_model: str = "llama3.2:3b"
     temperature: float = 0.0
 
     def index_name(self) -> str:
