@@ -34,24 +34,6 @@ To validate the tool, it is run against **deliberately injected failures** (remo
 
 ---
 
-## Project status
-
-| Phase | Description | Status |
-|---|---|---|
-| 0 | Project setup, dependencies, test config | ✅ Done |
-| 1a | Pipeline configuration + chunking strategies (fixed-size, sentence-based) | ✅ Done |
-| 1b | SQuAD corpus and question set preparation | ✅ Done |
-| 1c | Embeddings + vector store (ChromaDB) | ⏳ Next |
-| 1d | LLM answer generation (Ollama / API) | ⬜ Planned |
-| 2 | Tracing layer + instrumented pipeline + CLI | ⬜ Planned |
-| 3 | Evaluation metrics + stage diagnosis | ⬜ Planned |
-| 4 | Comparison mode across configurations | ⬜ Planned |
-| 5 | Failure injection + detection-accuracy evaluation | ⬜ Planned |
-| 6 | Streamlit dashboard | ⬜ Planned |
-| 7 | FastAPI backend, Docker, final report | ⬜ Planned |
-
----
-
 ## Tech stack
 
 | Layer | Tool |
@@ -94,7 +76,7 @@ ollama pull llama3.2:3b
 ## Usage (current)
 
 ```bash
-# Run the test suite
+# Run the test suite (chunking + vector store)
 pytest -q
 
 # Build the dataset: 300 SQuAD passages + all their questions with gold labels
@@ -119,11 +101,14 @@ RAG-insight/
 ├── raginsight/
 │   ├── config.py          # PipelineConfig: one object per experiment, every field is a CLI flag
 │   ├── chunker.py         # Fixed-size and sentence-based chunking
+│   ├── embedder.py        # Sentence-Transformers wrapper (normalised vectors, cached models)
+│   ├── store.py           # ChromaDB vector store: one collection per config, ranked similarity results
 │   └── io_utils.py        # JSONL read/write helpers
 ├── scripts/
 │   └── prepare_squad.py   # Builds corpus + question set from SQuAD
 ├── tests/
-│   └── test_chunker.py    # Chunking unit tests
+│   ├── test_chunker.py    # Chunking unit tests
+│   └── test_store.py      # Vector store add / query / reset tests
 ├── data/                  # Generated datasets (git-ignored)
 ├── pytest.ini             # Makes the project root importable in tests
 ├── requirements.txt
