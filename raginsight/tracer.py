@@ -30,6 +30,15 @@ class Tracer:
         self.conn.commit()
         return trace["trace_id"]
 
+    def update(self, trace: dict):
+        """Overwrite a stored trace, e.g. after the evaluation layer adds scores."""
+        cur = self.conn.execute(
+            "UPDATE traces SET data = ? WHERE trace_id = ?", (json.dumps(trace), trace["trace_id"])
+        )
+        self.conn.commit()
+        if cur.rowcount == 0:
+            raise KeyError(f"No trace with id {trace['trace_id']}")
+
     def get(self, trace_id: str) -> dict | None:
         row = self.conn.execute("SELECT data FROM traces WHERE trace_id = ?", (trace_id,)).fetchone()
         return json.loads(row[0]) if row else None
