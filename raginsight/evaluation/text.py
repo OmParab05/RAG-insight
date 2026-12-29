@@ -6,9 +6,13 @@ _ARTICLES = re.compile(r"\b(a|an|the)\b")
 
 
 def normalize_answer(text: str) -> str:
-    """Lowercase, drop all punctuation (incl. curly quotes/dashes), drop articles, collapse spaces."""
+    """Lowercase, turn all punctuation (incl. curly quotes/dashes) into spaces, drop articles, collapse spaces.
+
+    Punctuation becomes a space rather than being deleted, so hyphenated words split
+    apart: 'gold-themed' -> 'gold themed', which lets the answer 'gold' match.
+    """
     text = text.lower()
-    text = "".join(ch for ch in text if not unicodedata.category(ch).startswith("P"))
+    text = "".join(" " if unicodedata.category(ch).startswith("P") else ch for ch in text)
     text = _ARTICLES.sub(" ", text)
     return " ".join(text.split())
 

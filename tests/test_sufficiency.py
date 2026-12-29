@@ -10,7 +10,7 @@ def chunk(rank, doc_id, text):
 # ---------- answer normalisation ----------
 def test_normalize_strips_case_punctuation_articles():
     assert normalize_answer("The Denver Broncos!") == "denver broncos"
-    assert normalize_answer("Levi’s  Stadium") == "levis stadium"     # curly apostrophe
+    assert normalize_answer("Levi’s  Stadium") == "levi s stadium"     # curly apostrophe
 
 
 def test_contains_answer_matches_whole_words_only():
